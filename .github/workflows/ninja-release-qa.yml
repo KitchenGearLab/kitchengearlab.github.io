@@ -47,6 +47,14 @@ jobs:
           mkdir -p "$KGL_SOURCE_DIR"
           git archive "$KGL_SOURCE_SHA" | tar -x -C "$KGL_SOURCE_DIR"
           ruby scripts/build-publication.rb
+      - name: Install pinned Lighthouse tools
+        run: npm install --prefix "$RUNNER_TEMP/lighthouse-tools" lighthouse@13.8.0 chrome-launcher@1.2.3
+      - name: Measure actual baseline and candidate in isolated Chrome
+        run: |
+          python3 -m http.server 8769 --bind 127.0.0.1 --directory _site > "$RUNNER_TEMP/candidate-http.log" 2>&1 &
+          python3 -m http.server 8770 --bind 127.0.0.1 --directory "$RUNNER_TEMP/ninja-baseline/_site" > "$RUNNER_TEMP/baseline-http.log" 2>&1 &
+          node scripts/lighthouse-ninja-v21.mjs --tools-dir "$RUNNER_TEMP/lighthouse-tools" --chrome-path "$(command -v google-chrome)"
+          node _qa/check-lighthouse.mjs
       - name: Save candidate public artifact
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
@@ -73,4 +81,15 @@ jobs:
             _reports/ninja-canada-expansion-v2-1/regeneration.json
             _reports/ninja-canada-expansion-v2-1/targeted-static.json
             _reports/ninja-canada-expansion-v2-1/mutations.json
+            _reports/ninja-canada-expansion-v2-1/lighthouse-gate.json
+          retention-days: 14
+      - name: Save complete Lighthouse evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: ninja-lighthouse
+          path: |
+            _reports/ninja-canada-expansion-v2-1/lighthouse.json
+            _reports/ninja-canada-expansion-v2-1/lighthouse-before/
+            _reports/ninja-canada-expansion-v2-1/lighthouse-after/
           retention-days: 14
