@@ -161,7 +161,7 @@ class French(HTMLParser):
     def handle_comment(self,s): self.output.append('<!--'+s+'-->')
     def handle_decl(self,s): self.output.append('<!'+s+'>')
 
-def build(check=False):
+def legacy_build(check=False):
     catalogue=load_translations()
     missing=[k for k,v in catalogue.items() if not v['fr']]
     if missing: raise ValueError('Incomplete translation: '+', '.join(missing))
@@ -198,6 +198,12 @@ def build(check=False):
     if not check: CATALOGUE.write_text(json.dumps(catalogue,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
     print(json.dumps({'check':check,'changed':changed,'pairs':len(rows),'segments':len(catalogue)},ensure_ascii=False))
     if check and changed: raise SystemExit(1)
+
+def build(check=False):
+    """Use canonical localized HTML; the legacy translator is no longer a publishing generator."""
+    args=['node',str(ROOT/'scripts/render-ninja.mjs')]
+    if check: args.append('--check')
+    subprocess.run(args,cwd=ROOT,check=True)
 
 if __name__=='__main__':
     import sys
