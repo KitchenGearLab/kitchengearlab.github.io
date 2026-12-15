@@ -7,7 +7,8 @@ def snapshot():return {p:hashlib.sha256((ROOT/p).read_bytes()).hexdigest() for p
 before=snapshot();results=[]
 for args in [['node','scripts/render-ninja.mjs','--check'],['node','scripts/render-ninja.mjs'],['python3','scripts/bilingual.py','build','--check'],['python3','scripts/bilingual.py','build']]:
     subprocess.run(args,cwd=ROOT,check=True)
-    changed=[p for p,digest in before.items() if snapshot().get(p)!=digest]
+    after=snapshot()
+    changed=[p for p,digest in before.items() if after.get(p)!=digest]
     if changed:raise RuntimeError('Generator rewrote reviewed inputs: '+repr(changed))
     subprocess.run(['node','scripts/check-publication.mjs','--site-dir','_site'],cwd=ROOT,check=True)
     results.append({'command':args,'sourceFilesRewritten':0,'routes':72,'modelsPerLanguage':19,'passed':True})

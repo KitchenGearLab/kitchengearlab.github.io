@@ -32,6 +32,10 @@ jobs:
         run: node scripts/check-publication.mjs --site-dir _site
       - name: Validate French translation and locale semantics
         run: python3 scripts/check-bilingual.py --site-dir _site
+      - name: Replay the original 498 expansion assertions
+        run: python3 _qa/check-expansion.py
+      - name: Check validator rejection with disposable mutations
+        run: node _qa/test-validator-mutations.mjs _site
       - name: Prove historical generators preserve both locales
         run: python3 _qa/check-regeneration.py
       - name: Build previous candidate with the same real engine
@@ -67,4 +71,6 @@ jobs:
             _reports/ninja-canada-expansion-v2-1/publication-artifact.json
             _reports/ninja-canada-expansion-v2-1/bilingual-semantics.json
             _reports/ninja-canada-expansion-v2-1/regeneration.json
+            _reports/ninja-canada-expansion-v2-1/targeted-static.json
+            _reports/ninja-canada-expansion-v2-1/mutations.json
           retention-days: 14
