@@ -462,6 +462,34 @@
       "after": "<url>\n    <loc>https://kitchengearlab.github.io/ninja/ninja-woodfire-og701-review/</loc>\n    <lastmod>2026-12-14</lastmod>",
       "count": 1,
       "reason": "Actual contextual editorial revision, matching visible and structured dates."
+    },
+    {
+      "file": "fr/ninja/ninja-artisan-mo201c-review/index.html",
+      "before": "href=\"#faq\">FAQ</a>",
+      "after": "href=\"#faq\">Questions fréquentes</a>",
+      "count": 1,
+      "reason": "Localize the new FAQ navigation label consistently with the reviewed French heading and legacy translation contract."
+    },
+    {
+      "file": "fr/ninja/ninja-doublestack-sl201c-review/index.html",
+      "before": "href=\"#faq\">FAQ</a>",
+      "after": "href=\"#faq\">Questions fréquentes</a>",
+      "count": 1,
+      "reason": "Localize the new FAQ navigation label consistently with the reviewed French heading and legacy translation contract."
+    },
+    {
+      "file": "fr/ninja/ninja-luxe-cafe-pro-es701c-review/index.html",
+      "before": "href=\"#faq\">FAQ</a>",
+      "after": "href=\"#faq\">Questions fréquentes</a>",
+      "count": 1,
+      "reason": "Localize the new FAQ navigation label consistently with the reviewed French heading and legacy translation contract."
+    },
+    {
+      "file": "fr/ninja/ninja-professional-plus-bn801c-review/index.html",
+      "before": "href=\"#faq\">FAQ</a>",
+      "after": "href=\"#faq\">Questions fréquentes</a>",
+      "count": 1,
+      "reason": "Localize the new FAQ navigation label consistently with the reviewed French heading and legacy translation contract."
     }
   ]
 }

@@ -30,6 +30,10 @@ jobs:
         run: ruby scripts/build-publication.rb
       - name: Validate all declared bilingual routes and commercial contracts
         run: node scripts/check-publication.mjs --site-dir _site
+      - name: Validate French translation and locale semantics
+        run: python3 scripts/check-bilingual.py --site-dir _site
+      - name: Prove historical generators preserve both locales
+        run: python3 _qa/check-regeneration.py
       - name: Build previous candidate with the same real engine
         env:
           KGL_SOURCE_DIR: ${{ runner.temp }}/ninja-baseline
@@ -61,4 +65,6 @@ jobs:
           path: |
             _reports/ninja-canada-expansion-v2-1/jekyll-*.json
             _reports/ninja-canada-expansion-v2-1/publication-artifact.json
+            _reports/ninja-canada-expansion-v2-1/bilingual-semantics.json
+            _reports/ninja-canada-expansion-v2-1/regeneration.json
           retention-days: 14

@@ -22,7 +22,7 @@ for pair in contract['pairs']:
         switch=re.search(r'<!-- bilingual:switch:start -->(.*?)<!-- bilingual:switch:end -->',s,re.S)
         links=[a for t,a in Document(switch[1] if switch else '').tags if t=='a']
         ck('Exact locale switch and active state '+path,[a.get('href') for a in links]==[pair['en'],pair['fr']] and [a.get('href') for a in links if a.get('aria-current')=='page']==[path])
-        ck('Five navigation categories '+path,s.count('class="ninja-mega-category"')==5)
+        ck('Five navigation categories '+path,s.count('class="ninja-mega-category"')==len(contract['rules']['categories']))
         for t,a in doc.tags:
             href=a.get('href','')
             if t=='a' and href.startswith('/') and href.endswith('/') and href not in [pair['en'],pair['fr']]:ck('Same-language navigation '+path+' '+href,href.startswith('/fr/')==(lang=='fr'))
