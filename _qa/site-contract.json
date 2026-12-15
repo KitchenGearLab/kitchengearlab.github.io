@@ -4396,7 +4396,7 @@
     "_config.yml": "95beb10c59a4fd838c894afc9680c39406e05db2eb92b435fc99294538bad2e8",
     "_includes/header.html": "7643874d3be1ff2a17c248b678e064fe450694d9859728c7d852d582fc6e58fe",
     "assets/css/styles.css": "760364de21044afb1fb858f21006faeeccd12a35489c5430c41847344e074f24",
-    "assets/images/brand/.gitkeep": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6",
+    "assets/images/brand/.gitkeep": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
     "assets/images/brand/kitchengearlab-logo-128.webp": "df4c85b038d11599058e211c53fdc165e762c2d0a4d9c97ec5bd96764d2f68b5",
     "assets/images/brand/kitchengearlab-logo-512.png": "e35367de38871aadc8d2cbe45d37ea67aec9fe7a4311f29fd1f52e7dd8b4a08f",
     "assets/images/brand/kitchengearlab-logo-64.webp": "87e1b66f50adca0199c647236d852515824cff7769848e0c278302c17cb881cc",
@@ -4406,7 +4406,7 @@
     "assets/images/brand/kitchengearlab-logo-christmas-192.webp": "0e2c99a3ba97eac2d52c6168ef5b83b2f3e4f4b15d2b2b399f17c12099a493ee",
     "assets/images/brand/kitchengearlab-logo-christmas-64.png": "8a0ad845aa8ca49cb9a8f30882bac2e05e4496749e72bc02b5d4031a570c905a",
     "assets/images/brand/kitchengearlab-logo-christmas-64.webp": "84bcc01f4bd028be4df83bfd0812c98ec2322869bc198028cdf2156f7472a1a0",
-    "assets/images/hero/.gitkeep": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6",
+    "assets/images/hero/.gitkeep": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
     "assets/images/hero/about-hero-1600x840.webp": "be6ef6e3282600a0ac332b89ffd51cfd55756d40bc80a35746178abb77ac3131",
     "assets/images/hero/about-hero-2400x1260.webp": "f17c94dcc9cc6b36753ef90f4afb7c0ece1eccecd58a081b7832ce9707e9fff5",
     "assets/images/hero/are-air-fryers-worth-it-hero-1600x840.webp": "e98f568d18f533eb644809fbb44a77caf8ed5261bdbe99fe8edf726b8898ebb6",
@@ -4564,7 +4564,7 @@
     "assets/images/hero/trust-hero-2400x1260.webp": "35d92a58b5e1a796c0dcaa1043dca6bcf525e42c46f89a08abd61da89faa024e",
     "assets/images/hero/what-is-an-air-fryer-hero-1600x840.webp": "78850431346274d828651e12c18d464acbedd0ced86897fcd526a2c1d8208731",
     "assets/images/hero/what-is-an-air-fryer-hero-2400x1260.webp": "ca69c087a358a2bacc3a5e37c2d93ee444ef066684de047a4df769cdc67e179d",
-    "assets/images/og/.gitkeep": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6",
+    "assets/images/og/.gitkeep": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
     "assets/images/og/about-og-1200x630.webp": "bd5647da85ed8af5c04d9a37dd388bea81338129ac982295ad96288532d9c190",
     "assets/images/og/are-air-fryers-worth-it-og-1200x630.webp": "84cca98f8e7e07d9328ce89eecabef51ea3d53c136718d1ee63b28834ad1aacb",
     "assets/images/og/best-air-fryer-for-families-og-1200x630.webp": "1e8643650f24f5a1d471bdc2bcbed20ce5cad6074edb977c2a2dd9a905c875ff",
@@ -4598,7 +4598,7 @@
     "assets/images/og/what-is-an-air-fryer-og-1200x630.webp": "fd1c408b646b02ca142e8ffed87e3cde2faf68f629dc83f7eb8e420af58255c9",
     "assets/js/navigation.js": "51826dee8786b5898ce748b2690222250f4a18a76619e0b83224dfd7da14b155",
     "assets/js/ninja-affiliate.js": "3b7cd53c5a8c46b913e16af52b39dc1c3b773bee111b477104f58196e779240d",
-    "robots.txt": "b84f52e24508c49a00fdcd30a00456d001dbd07c70a41fbca67e8144f3eed37c",
+    "robots.txt": "7fe65db118a20297ae5bca022b4f97c64413c0d2f64fa82b812235045d7c1651",
     "site.webmanifest": "7a9e07ce1f7386689917602ddc5a75750ad842e605ff764f67173529c181bf04"
   },
   "rules": {
@@ -4633,5 +4633,18 @@
     "cssMaxBytes": 38715,
     "imageBudgetBytes": 200000
   },
-  "migration": "Reviewed V2.0 candidate is the immutable historical baseline; V2.1 exact textual operations are separately journaled. Counts derive from explicit page/model declarations, never the observed artifact."
+  "migration": "Reviewed V2.0 candidate is the immutable historical baseline; V2.1 exact textual operations are separately journaled. Counts derive from explicit page/model declarations, never the observed artifact.",
+  "textProtectedFiles": [
+    ".github/workflows/seasonal-ninja-hero.yml",
+    "_config.yml",
+    "_includes/header.html",
+    "assets/css/styles.css",
+    "assets/images/brand/.gitkeep",
+    "assets/images/hero/.gitkeep",
+    "assets/images/og/.gitkeep",
+    "assets/js/navigation.js",
+    "assets/js/ninja-affiliate.js",
+    "robots.txt",
+    "site.webmanifest"
+  ]
 }

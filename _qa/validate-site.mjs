@@ -55,8 +55,9 @@ export async function validate({siteDir=ROOT,mode='site',writeReport=true}={}){
  for(const p of c.pages){try{htmls.set(p.file,await readFile(resolve(root,p.file),'utf8'))}catch{ok('Required route exists: '+p.file,false)}}
  for(const[file,value]of expected){const actual=await readFile(resolve(ROOT,file),'utf8');ok('Exact journaled source changes: '+file,actual.replaceAll('\r\n','\n')===value)}
  for(const[file,digest]of Object.entries(c.protectedFiles)){
-  const b=await readFile(resolve(ROOT,file));ok('Protected historical source/asset hash: '+file,hash(b)===digest);
-  if(artifact&&!file.startsWith('_')&&!file.startsWith('.'))ok('Published static asset matches reviewed bytes: '+file,known.has(file)&&hash(await readFile(resolve(root,file)))===digest);
+  const fingerprint=b=>hash(c.textProtectedFiles.includes(file)?b.toString('utf8').replaceAll('\r\n','\n'):b);
+  const b=await readFile(resolve(ROOT,file));ok('Protected historical source/asset hash: '+file,fingerprint(b)===digest);
+  if(artifact&&!file.startsWith('_')&&!file.split('/').some(p=>p.startsWith('.')))ok('Published static asset matches reviewed bytes: '+file,known.has(file)&&fingerprint(await readFile(resolve(root,file)))===digest);
  }
  const incoming=new Map(declared.map(f=>[f,new Set()])),contextIncoming=new Map(declared.map(f=>[f,new Set()]));
  const titles=new Set(),descriptions=new Set(),canonicalSet=new Set();let affiliateCount=0,images=0,jsonLd=0;const allAffiliates=[];

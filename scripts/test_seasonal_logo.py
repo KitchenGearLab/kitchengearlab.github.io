@@ -1,5 +1,6 @@
 """Logo contract, native-JS calendar parity and bounded static changes."""
-import hashlib,json,re,subprocess,unittest
+import hashlib,json,re,subprocess,unittest,os
+from pathlib import Path
 from datetime import datetime,timezone
 from seasonal_hero import ROOT,season_for,hero,homepage_hero
 from seasonal_logo import ORIGINAL_IMG,SCRIPT,BLOCK,HEAD_BLOCK,head_markup,markup,replace_logo,strip_logo,update
@@ -10,7 +11,7 @@ class LogoTests(unittest.TestCase):
         for row in rows:
             for prefix in ('','fr/'):
                 path=prefix+row['file'];source=(ROOT/path).read_text(encoding='utf8')
-                rendered=(ROOT/'_site/header2'/path).read_text(encoding='utf8')
+                rendered=(Path(os.environ.get('KGL_SITE_DIR',str(ROOT/'_site')))/path).read_text(encoding='utf8')
                 with self.subTest(path=path):
                     self.assertEqual(BLOCK.findall(rendered),[markup()])
                     self.assertEqual(HEAD_BLOCK.findall(rendered),[head_markup()])
